@@ -72,12 +72,12 @@
     }
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-client-ui-settings": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-llm": "0.2.1-rc.2",
-    "@deepseek-ai/schemastery": "3.18.5",
-    "@types/react": "~18.3.1",
+    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.2",
+    "@deepseek-ai/schemastery": "3.20.0",
+    "@types/react": "^19.0.0",
     "esbuild": "^0.28.2",
-    "react": "^18.3.1"
+    "react": "^19.0.0"
   },
   "engines": {
     "dsh": "^0.3.0-rc.1",
@@ -86,6 +86,6 @@
   "peerDependencies": {
     "@deepseek-ai/dsh-llm": "^0.3.0-rc.1",
     "@deepseek-ai/dsh-client-ui-settings": "^0.3.0-rc.1",
-    "@deepseek-ai/schemastery": "~3.18.5"
+    "@deepseek-ai/schemastery": "^3.18.5"
   }
 }

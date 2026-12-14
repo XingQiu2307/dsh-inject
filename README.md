@@ -31,7 +31,7 @@ dsh plugin --profile web add github:john-walks-slow/dsh-inject
 
 > **关于 npm**：npm 把包内的预设提示词判成了恶意内容，当前账号已经被冻结，正在申诉中，期间只能从 GitHub 安装。
 
-> **兼容性**：面向 dsh 0.2.1-rc.2 及以上。
+> **兼容性**：面向 dsh 0.3.0-rc.1 及以上（0.3.x）。
 
 ## 核心语义
 

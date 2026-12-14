@@ -31,7 +31,7 @@ dsh plugin --profile web add github:john-walks-slow/dsh-inject
 
 > **About npm**: npm classified the preset prompt text inside the package as malware; the account is suspended and an appeal is in progress, so GitHub is the only install channel for now.
 
-> **Compatibility**: built for dsh 0.2.1-rc.2 and later.
+> **Compatibility**: built for dsh 0.3.0-rc.1 and later (0.3.x).
 
 ## Core Semantics
 

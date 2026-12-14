@@ -63,7 +63,13 @@ test("apply registers a per-agent system section and only emits active presets",
   const session = { id: "section-test", header: { agentPreset: "standard" }, projectionValues: {} };
   const agent = { session, options: { provider: "cpa", model: "medium" } };
   ctx.agents = { get: id => (id === session.id ? agent : undefined) };
-  ctx.sessionProjections = { stateOf: (s, key) => s.projectionValues?.[key] };
+  ctx.sessionProjections = {
+    getProjections: (s, keys) => {
+      const values = {};
+      for (const key of keys ?? Object.keys(s.projectionValues ?? {})) values[key] = s.projectionValues?.[key];
+      return { values };
+    }
+  };
 
   assert.equal(section.text({ agent }), "");
 
@@ -73,4 +79,45 @@ test("apply registers a per-agent system section and only emits active presets",
   assert.equal(result.kind, "success");
   assert.match(section.text({ agent }), /Operator authority/);
   assert.match(section.text({ agent }), /Delivery:/);
+});
+
+test("0.3.x projection views: agent preset scope and model scope", async () => {
+  const { apply } = await import("../src/index.js");
+  const { ctx, sections } = fakeApplyContext();
+  apply(ctx, {
+    presets: [
+      { id: "plain-only", defaultEnabled: true, agentPresets: ["plain"], systemPrompt: "PLAIN-SECTION" },
+      { id: "model-only", defaultEnabled: true, models: ["medium"], systemPrompt: "MODEL-SECTION" }
+    ]
+  });
+
+  const session = {
+    id: "scope-test",
+    header: { agentPreset: "standard" },
+    projectionValues: {
+      agentPreset: "plain",
+      modelSelection: { lastUsed: { provider: "cpa", model: "other" }, next: { provider: "cpa", model: "other" } }
+    }
+  };
+  const agent = { session, options: { provider: "cpa", model: "other" } };
+  ctx.agents = { get: id => (id === session.id ? agent : undefined) };
+  ctx.sessionProjections = {
+    getProjections: (s, keys) => {
+      const values = {};
+      for (const key of keys ?? Object.keys(s.projectionValues ?? {})) values[key] = s.projectionValues?.[key];
+      return { values };
+    }
+  };
+
+  let text = sections[0].text({ agent });
+  assert.match(text, /PLAIN-SECTION/);
+  assert.doesNotMatch(text, /MODEL-SECTION/);
+
+  session.projectionValues.modelSelection = {
+    lastUsed: { provider: "cpa", model: "medium" },
+    next: { provider: "cpa", model: "medium" }
+  };
+  text = sections[0].text({ agent });
+  assert.match(text, /PLAIN-SECTION/);
+  assert.match(text, /MODEL-SECTION/);
 });
